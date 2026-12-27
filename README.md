@@ -18,7 +18,8 @@ code.
 The model runs in your browser. Photos are never uploaded or saved. Visits are
 counted without cookies by HintWise's own counter, and so is each check: that
 one was made, and whether it came from the camera, a file or the drawing.
-Never the photo or the verdict.
+Never the photo or the verdict. The web host, Netlify, also counts
+visits from its own server logs.
 
 ## How well it does
 

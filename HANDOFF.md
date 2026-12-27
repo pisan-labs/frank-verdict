@@ -1,8 +1,7 @@
 # Handoff: put Frank Verdict online
 
 For the session that connects Netlify and DNS. Written 27 December 2026 by the
-session that built the app. Nothing has been created on Netlify, Cloudflare or
-Supabase.
+session that built the app, and updated the same day as the steps were done.
 
 ## What Netlify needs
 
@@ -27,6 +26,9 @@ a stricter shared one.
 
 ## Steps
 
+Done on 27 December 2026: 1 to 5. The first deploy failed, see "The first
+deploy" below. Left: 6 and 7.
+
 1. **Make the repository public** (GitHub, Settings, General, Danger Zone). It
    was created private because the building session could make only private
    ones. The other apps' repositories are public, and the page links to this
@@ -39,10 +41,26 @@ a stricter shared one.
 4. **Register the visit counter:** Supabase admin,
    `analytics-register frank-verdict https://frank-verdict.hintwise.org`.
    Without it the app works and visits are not counted.
-5. **Do the live check below.**
-6. **List it:** `registry/apps.md` and a project card in hintwise-workflow,
+5. **Turn on web analytics** in Netlify (the site, Analytics & metrics). It
+   counts from Netlify's own server logs and adds no script or cookie to the
+   page, so the Content-Security-Policy needs no change.
+6. **Do the live check below.**
+7. **List it:** `registry/apps.md` and a project card in hintwise-workflow,
    `OWN_REPO_APPS` in claude-built-apps `scripts/footer-audit.mjs`, and the
    catalog. Then take "not deployed yet" out of README.md.
+
+## The first deploy
+
+It stopped at the install: "No matching version found for lru-cache@11.6.8". The
+lockfile had 38 packages less than two weeks old, that one published the day
+before, and Netlify could not find it yet. The lockfile was rebuilt with
+`npm install --package-lock-only --before=2026-12-13` in an empty folder, so
+every version was at least two weeks old. The headline font went from 6.0.0 to
+5.3.1 for this; the page looks the same, pixel for pixel. Do the same when
+updating packages.
+
+"Attach custom domain" also ended red, because no deploy was there to answer
+yet. It had made the DNS record and set the address before that.
 
 ## Live check
 
@@ -87,13 +105,13 @@ been tried on a real phone:
 ## Not checked
 
 - Any real phone, Safari itself, Firefox, or a real camera.
-- Anything on Netlify, including the `ignore` rule that skips builds for
-  documentation-only changes.
+- The `ignore` rule in `netlify.toml` that skips builds for documentation-only
+  changes.
 - Lighthouse.
 
 ## Questions for the owner
 
-1. The name, Frank Verdict. It is easiest to change before step 2.
+1. The name, Frank Verdict. The address and the counter now use it too.
 2. The last layer was trained on public photo collections that name no license
    (scripts/model/README.md). No photo is in the repository or the app.
 
