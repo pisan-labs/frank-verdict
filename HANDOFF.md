@@ -26,8 +26,10 @@ a stricter shared one.
 
 ## Steps
 
-Done on 27 December 2026: 1 to 5. The first deploy failed, see "The first
-deploy" below. Left: 6 and 7.
+Done on 27 December 2026: 1 to 7, apart from the real phone checks in "Live
+check" and the registry row, which is Keeper's (an inbox item in
+hintwise-workflow has it ready). The first deploy failed, see "The first
+deploy" below.
 
 1. **Make the repository public** (GitHub, Settings, General, Danger Zone). It
    was created private because the building session could make only private
@@ -47,7 +49,7 @@ deploy" below. Left: 6 and 7.
 6. **Do the live check below.**
 7. **List it:** `registry/apps.md` and a project card in hintwise-workflow,
    `OWN_REPO_APPS` in claude-built-apps `scripts/footer-audit.mjs`, and the
-   catalog. Then take "not deployed yet" out of README.md.
+   catalog.
 
 ## The first deploy
 
@@ -63,6 +65,13 @@ updating packages.
 yet. It had made the DNS record and set the address before that.
 
 ## Live check
+
+Seen on 27 December 2026 in a cloud browser at the real address: it opens over
+https with no console errors, the drawing says "Hot dog." (93), the footer
+shows, the `netlify.app` address goes to the real one, and **Use the camera**
+answers "No camera found" there, so the page is allowed to ask for one. The two
+`curl` lines below were not run: that session could not reach the address from
+its shell.
 
 ```bash
 curl -s https://frank-verdict.hintwise.org/ | grep -c data-site-footer

@@ -26,4 +26,4 @@ The building session chose these; the owner has not confirmed them one by one.
 
 - No sign-in, stored history, leaderboard or sharing.
 - No naming of what else is in the photo.
-- Not deployed by the building session.
+- Hosted on Netlify since 27 December 2026; a push to main deploys it.

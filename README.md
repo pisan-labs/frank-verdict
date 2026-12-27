@@ -4,8 +4,7 @@
 get a frank answer: "Hot dog.", "Not a hot dog." or, when it can't tell,
 "Hard to say."
 
-Will live at **https://frank-verdict.hintwise.org** (not deployed yet: see
-[HANDOFF.md](HANDOFF.md)). Free, no sign-in.
+Live at **https://frank-verdict.hintwise.org**. Free, no sign-in.
 
 <img src="docs/screenshot.png" width="260" alt="Frank Verdict on a phone. Under a drawing of a hot dog it says Hot dog, with a score and buttons to take or choose another photo." />
 
