@@ -126,7 +126,8 @@ h1 {
 /* Smaller once there is a verdict, so that a phone shows it with the buttons. */
 .tray[data-state="checking"],
 .tray[data-state="verdict"] {
-  width: min(100%, 44vh);
+  width: min(100%, 40vh);
+  width: min(100%, 40svh);
 }
 
 .tray.over {
