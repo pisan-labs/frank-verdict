@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 640 640" role="img" aria-label="A drawing of a hot dog">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c178"/><stop offset=".55" stop-color="#dd9440"/><stop offset="1" stop-color="#b96c22"/></linearGradient>
+    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8aa58"/><stop offset=".5" stop-color="#d28735"/><stop offset="1" stop-color="#a85c1a"/></linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4694a"/><stop offset=".45" stop-color="#bf3b22"/><stop offset="1" stop-color="#7f1f10"/></linearGradient>
+  </defs>
+  <g transform="rotate(-14 320 320)">
+    <ellipse cx="326" cy="436" rx="262" ry="26" fill="#000" opacity=".16"/>
+    <path d="M70 300c0-62 60-92 130-96 84-5 172-5 246 1 72 6 128 36 128 94 0 40-30 60-70 60H140c-42 0-70-20-70-59Z" fill="url(#b)"/>
+    <path d="M92 312c30-34 90-44 228-44s200 12 230 44l-10 40H104Z" fill="#fbe6bd"/>
+    <rect x="34" y="272" width="572" height="92" rx="46" fill="url(#s)"/>
+    <path d="M70 296c60-12 440-12 500 0" fill="none" stroke="#f7a386" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+    <path d="M62 346c0-14 16-16 40-14 140 12 300 12 440 0 24-2 38 0 38 14 0 62-60 94-130 98-84 5-176 5-250-1-78-6-138-38-138-97Z" fill="url(#f)"/>
+    <path d="M100 384c90 20 350 20 440 0" fill="none" stroke="#f0bd74" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+    <path d="M84 318c18-34 36-34 52 0s34 34 52 0 34-34 52 0 34 34 52 0 34-34 52 0 34 34 52 0 34-34 52 0 34 34 52 0 32-34 50-2" fill="none" stroke="#c98a00" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M84 315c18-34 36-34 52 0s34 34 52 0 34-34 52 0 34 34 52 0 34-34 52 0 34 34 52 0 34-34 52 0 34 34 52 0 32-34 50-2" fill="none" stroke="#ffc928" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

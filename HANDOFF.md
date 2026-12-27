@@ -1,0 +1,103 @@
+# Handoff: put Frank Verdict online
+
+For the session that connects Netlify and DNS. Written 27 December 2026 by the
+session that built the app. Nothing has been created on Netlify, Cloudflare or
+Supabase.
+
+## What Netlify needs
+
+All of it is in `netlify.toml`, so the import screen should fill itself in:
+
+| Setting | Value |
+|---|---|
+| Repository, branch | `pisan-labs/frank-verdict`, `main` |
+| Build command | `npm run build` |
+| Publish folder | `dist` |
+| Node | 22 |
+| Environment variables, functions, database | none |
+| Site name | `frank-verdict` (the redirect to the real address expects it) |
+| Address | `frank-verdict.hintwise.org` |
+
+The headers in `netlify.toml` matter: `Permissions-Policy` has to keep
+`camera=(self)`, or the camera button stops working, and `/assets/*` is kept by
+browsers for a year, which is safe because those names change with their content.
+The rest of the Content-Security-Policy is a `<meta>` tag the build adds
+(`csp.ts`). It allows WebAssembly (`'wasm-unsafe-eval'`); don't replace it with
+a stricter shared one.
+
+## Steps
+
+1. **Make the repository public** (GitHub, Settings, General, Danger Zone). It
+   was created private because the building session could make only private
+   ones. The other apps' repositories are public, and the page links to this
+   one. This is the owner's to do or approve.
+2. **Import it in Netlify** with the settings above. The owner's Netlify login
+   is needed to link a repository. Turn off deploy previews and branch deploys.
+3. **Attach `frank-verdict.hintwise.org`** ("Attach custom domain" in
+   claude-built-apps; it waits for the owner's approval). Until then the
+   `netlify.app` address only redirects to an address that does not answer.
+4. **Register the visit counter:** Supabase admin,
+   `analytics-register frank-verdict https://frank-verdict.hintwise.org`.
+   Without it the app works and visits are not counted.
+5. **Do the live check below.**
+6. **List it:** `registry/apps.md` and a project card in hintwise-workflow,
+   `OWN_REPO_APPS` in claude-built-apps `scripts/footer-audit.mjs`, and the
+   catalog. Then take "not deployed yet" out of README.md.
+
+## Live check
+
+```bash
+curl -s https://frank-verdict.hintwise.org/ | grep -c data-site-footer
+```
+
+prints `1`.
+
+```bash
+curl -sI https://frank-verdict.hintwise.org/ | grep -i permissions-policy
+```
+
+shows `camera=(self)`.
+
+Then, because browsers allow the camera only over https and none of this has
+been tried on a real phone:
+
+- [ ] On an iPhone (Safari) and an Android phone (Chrome): **Use the camera**,
+      allow it, **Check it** on a real hot dog and on something else.
+- [ ] The camera light goes off after the check, and after switching tabs.
+- [ ] **Turn camera** shows when the phone has two, and turns it.
+- [ ] Refuse the camera: the page says it is blocked and offers a photo.
+- [ ] **Choose a photo** with one from the phone's own library (iPhones save HEIC).
+- [ ] **Or check our drawing** says "Hot dog."
+- [ ] The first check on mobile data: how long until the verdict?
+- [ ] The browser console shows no blocked request.
+
+## What was checked, and how
+
+- 60 unit tests, and 9 walkthroughs of the built page in Chromium 158 with the
+  real model, Chromium's pretend camera and its real policy in force: camera
+  allowed and refused, model failing to load and tried again, unreadable file,
+  keyboard, 320 to 1280 px wide, and an axe accessibility scan in light and
+  dark, which found nothing.
+- 1,312 photos scored in Chromium (README.md, "How well it does").
+- 67 of those photos again in WebKitGTK 2.52, a relative of Safari: the same
+  verdict on every one, scores within 7 points.
+- A check took about 0.1 s on the build machine and 0.45 s with its processor
+  slowed six times.
+
+## Not checked
+
+- Any real phone, Safari itself, Firefox, or a real camera.
+- Anything on Netlify, including the `ignore` rule that skips builds for
+  documentation-only changes.
+- Lighthouse.
+
+## Questions for the owner
+
+1. The name, Frank Verdict. It is easiest to change before step 2.
+2. The last layer was trained on public photo collections that name no license
+   (scripts/model/README.md). No photo is in the repository or the app.
+
+## Undoing it
+
+Netlify, Deploys: open an earlier deploy and choose "Publish deploy". The app
+stores nothing, so there is nothing else to undo.

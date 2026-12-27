@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>(function(){var t;try{t=localStorage.getItem('hw-theme')}catch{}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frank Verdict: is it a hot dog?</title>
+    <meta name="description" content="Point your camera at something, or choose a photo, and find out whether it is a hot dog. Free, no sign-in, and your photo stays on your device." />
+    <link rel="canonical" href="https://frank-verdict.hintwise.org/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Frank Verdict" />
+    <meta property="og:title" content="Frank Verdict: is it a hot dog?" />
+    <meta property="og:description" content="Point your camera at something. Get a frank answer." />
+    <meta property="og:url" content="https://frank-verdict.hintwise.org/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#ffc72c" />
+    <script defer src="/hw-events.js" data-app="frank-verdict"></script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23ffc72c'%2F%3E%3Cg%20transform%3D'rotate(-20%2032%2032)'%3E%3Crect%20x%3D'9'%20y%3D'17'%20width%3D'46'%20height%3D'17'%20rx%3D'8.5'%20fill%3D'%23d98f3c'%2F%3E%3Crect%20x%3D'4'%20y%3D'26'%20width%3D'56'%20height%3D'12'%20rx%3D'6'%20fill%3D'%23a81e0f'%2F%3E%3Cpath%20d%3D'M9%2036h46c0%208-4%2012-10%2012H19c-6%200-10-4-10-12Z'%20fill%3D'%23c67a28'%2F%3E%3Cpath%20d%3D'M12%2033q5-7%2010%200t10%200%2010%200%2010%200'%20fill%3D'none'%20stroke%3D'%23ffc72c'%20stroke-width%3D'3.4'%20stroke-linecap%3D'round'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header">
+        <a class="brand" href="/">Frank Verdict</a>
+        <hw-theme-toggle></hw-theme-toggle>
+      </header>
+
+      <main id="main">
+        <section class="tool" aria-labelledby="question">
+          <h1 id="question">Is it a hot dog?</h1>
+          <div id="tray" class="tray" data-state="start">
+            <img id="drawing" src="/hot-dog.svg" alt="" width="640" height="640" />
+            <video id="video" playsinline muted hidden aria-label="Camera view"></video>
+            <div id="photo" class="photo" hidden></div>
+            <button id="flip" class="flip" type="button" hidden>Turn camera</button>
+          </div>
+          <div id="status" class="status" role="status" aria-live="polite"></div>
+          <p id="problem" class="problem" role="alert" hidden></p>
+          <div class="actions">
+            <button id="use-camera" class="primary" type="button">Use the camera</button>
+            <button id="shoot" class="primary" type="button" hidden>Check it</button>
+            <button id="choose" class="secondary" type="button">Choose a photo</button>
+            <button id="cancel" class="secondary" type="button" hidden>Cancel</button>
+          </div>
+          <input id="file" type="file" accept="image/*" hidden />
+          <p class="aside"><button id="sample" class="quiet" type="button">Or check our drawing</button></p>
+          <noscript><p class="problem">Frank Verdict needs JavaScript to look at a photo.</p></noscript>
+        </section>
+
+        <section class="notes" aria-labelledby="notes-title">
+          <h2 id="notes-title">Your photo stays with you</h2>
+          <p>The model runs in your browser, so photos are never uploaded or saved. Visits are counted without cookies, and so is each check, though not its photo or its verdict.</p>
+          <details>
+            <summary>How it decides</summary>
+            <p>A small neural network, trained on everyday photos and then on hot dogs in particular, gives each photo a score from 0 to 100. From 65 it says hot dog. Below 35 it says not. In between it admits it can’t tell. The score is how strongly the photo matches, not a percent chance.</p>
+            <p id="results">We tested it on 1,312 photos kept out of its hot dog lessons. It found 256 of 280 hot dogs, missed 15 and couldn’t decide on 9. Of 1,032 other things it called 5 a hot dog and couldn’t decide on 20. It mostly misses a hot dog that is small in the photo or hidden under fries.</p>
+            <p>It counts a sausage in a bun, toppings welcome. A sausage on its own is not a hot dog here. It is easily fooled by drawings, toys, and long things in bread.</p>
+            <p>The code is on <a href="https://github.com/pisan-labs/frank-verdict">GitHub</a>, and here are the <a href="/licenses.txt">licenses</a> of what it is built from.</p>
+          </details>
+        </section>
+      </main>
+    </div>
+    <site-footer data-site-footer><template shadowrootmode="open"><style>:host { display: block; box-sizing: border-box; width: 100%; grid-column: 1 / -1; align-self: stretch; clear: both; } aside { box-sizing: border-box; max-width: 46rem; margin: 2.5rem auto 0; padding: 1rem 16px 1.5rem; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); font: 13px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; overflow-wrap: anywhere; } p { margin: 0; } .mark { display: block; margin: 0 auto 0.6rem; } .nb { white-space: nowrap; } p + p { margin-top: 0.4em; } a { color: inherit; text-decoration: underline; text-underline-offset: 2px; } a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; } @media print { :host { display: none; } }</style><aside aria-label="About the builder"><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="28" height="28" aria-hidden="true" focusable="false"><rect width="1000" height="1000" rx="250" fill="#312E81"/><g transform="translate(0 1000) scale(1 -1)"><path fill="#FFFFFF" d="M557.1 253.2V441.5Q557.1 467.4 541.1 483.3Q525.2 499.3 500.7 499.3Q483.7 499.3 470.8 492.2Q457.8 485 450.4 471.8Q442.9 458.5 442.9 441.5L402.8 461.2Q402.8 500 419.1 529.2Q435.4 558.5 464.6 574.5Q493.9 590.4 532 590.4Q570.7 590.4 600 574.5Q629.2 558.5 645.2 530.3Q661.2 502 661.2 464.6V253.2ZM338.8 253.2V746.8H442.9V253.2Z"/><path fill="#FF7A45" d="M750 892.9 L781.4 781.4 L892.9 750 L781.4 718.6 L750 607.1 L718.6 718.6 L607.1 750 L718.6 781.4Z"/></g></svg><p>HintWise builds tools like this for small businesses, startups and educators.<br>Built with Claude, guided by experts.<br>Want something like this for your own work? <span class="nb">Email <a href="mailto:builder@hintwise.org?subject=Project%20idea%20(via%20frank-verdict)">builder@hintwise.org</a>.</span><br>Paid projects welcome, <span class="nb">interesting ones may be done for free&nbsp;:-)</span><br>Academic page: <a href="https://pisanorg.github.io/yusuf/">https://pisanorg.github.io/yusuf/</a><br>More apps: <a href="https://hintwise.org/">hintwise.org</a></p><p>Yusuf Pisan, Chief Education Officer, HintWise</p></aside></template></site-footer>
+  </body>
+</html>

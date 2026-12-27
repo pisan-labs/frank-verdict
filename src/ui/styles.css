@@ -1,0 +1,354 @@
+@import '@fontsource/bowlby-one/latin-400.css';
+
+:root {
+  color-scheme: light;
+  --bg: #ffc72c;
+  --text: #2a1408;
+  --soft: #55300f;
+  --card: #fffdf8;
+  --card-text: #2a1408;
+  --line: #2a1408;
+  --red: #b0200f;
+  --on-red: #ffffff;
+  --check: #d93a26;
+  --paper: #ffffff;
+  --button: #2a1408;
+  --on-button: #ffffff;
+}
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #1c0f08;
+    --text: #ffeccb;
+    --soft: #d9b98e;
+    --card: #2f1c11;
+    --card-text: #ffeccb;
+    --line: #a07a55;
+    --red: #b0200f;
+    --on-red: #ffffff;
+    --check: #7d2114;
+    --paper: #3a241a;
+    --button: #ffc72c;
+    --on-button: #2a1408;
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1c0f08;
+    --text: #ffeccb;
+    --soft: #d9b98e;
+    --card: #2f1c11;
+    --card-text: #ffeccb;
+    --line: #a07a55;
+    --red: #b0200f;
+    --on-red: #ffffff;
+    --check: #7d2114;
+    --paper: #3a241a;
+    --button: #ffc72c;
+    --on-button: #2a1408;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+#app {
+  max-width: 29rem;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.brand {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+hw-theme-toggle:not([hidden]) {
+  display: inline-flex;
+  flex: none;
+  width: var(--hw-theme-toggle-size, 44px);
+  height: var(--hw-theme-toggle-size, 44px);
+}
+
+h1,
+.verdict {
+  font-family: "Bowlby One", "Arial Black", system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 4px 0 14px;
+  font-size: clamp(1.9rem, 9vw, 2.6rem);
+}
+
+/* The tray: a paper liner from a hot dog basket, until there is a photo on it. */
+.tray {
+  position: relative;
+  aspect-ratio: 1;
+  width: min(100%, 60vh);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 3px solid var(--line);
+  border-radius: 14px;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--check) 55%, transparent) 50%, transparent 0),
+    linear-gradient(90deg, color-mix(in srgb, var(--check) 55%, transparent) 50%, transparent 0);
+  background-size: 44px 44px;
+}
+
+/* Smaller once there is a verdict, so that a phone shows it with the buttons. */
+.tray[data-state="checking"],
+.tray[data-state="verdict"] {
+  width: min(100%, 44vh);
+}
+
+.tray.over {
+  outline: 4px dashed var(--line);
+  outline-offset: 4px;
+}
+
+.tray > img,
+.tray > video,
+.photo,
+.photo canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tray > img,
+.photo canvas {
+  object-fit: contain;
+}
+
+.tray > video {
+  object-fit: cover;
+  background: var(--card);
+}
+
+.tray > video.mirrored {
+  transform: scaleX(-1);
+}
+
+.tray[data-state="checking"] .photo {
+  animation: look 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes look {
+  to {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tray[data-state="checking"] .photo {
+    animation: none;
+  }
+}
+
+.flip {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+}
+
+.status {
+  text-align: center;
+}
+
+.waiting {
+  margin: 14px 0 0;
+  font-weight: 600;
+}
+
+.verdict {
+  margin: 14px 0 0;
+  padding: 14px 12px 16px;
+  border: 3px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--card-text);
+  font-size: clamp(1.7rem, 8.5vw, 2.4rem);
+}
+
+.verdict[data-verdict="hotdog"] {
+  background: var(--red);
+  color: var(--on-red);
+}
+
+.verdict[data-verdict="unsure"] {
+  border-style: dashed;
+  background: transparent;
+  color: var(--text);
+}
+
+.verdict-line {
+  margin: 8px 0 0;
+}
+
+.meter {
+  position: relative;
+  height: 12px;
+  margin: 12px 8px 0;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.meter i,
+.meter b {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.meter i {
+  width: 2px;
+  height: 8px;
+  background: var(--line);
+}
+
+.meter b {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--line);
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.score {
+  margin: 8px 0 0;
+  color: var(--soft);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.problem {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--card-text);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+button {
+  min-height: 52px;
+  padding: 10px 8px;
+  border: 3px solid var(--line);
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary {
+  border-color: var(--button);
+  background: var(--button);
+  color: var(--on-button);
+}
+
+.secondary,
+.flip {
+  background: var(--card);
+  color: var(--card-text);
+}
+
+.flip {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 0.9375rem;
+}
+
+.quiet {
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.aside {
+  margin: 6px 0 0;
+  text-align: center;
+}
+
+.notes {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 2px solid var(--line);
+}
+
+.notes h2 {
+  margin: 0 0 6px;
+  font-size: 1.125rem;
+}
+
+.notes p {
+  margin: 0 0 12px;
+}
+
+summary {
+  padding: 10px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+@media print {
+  hw-theme-toggle { display: none !important; }
+}

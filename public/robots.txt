@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://frank-verdict.hintwise.org/sitemap.xml
