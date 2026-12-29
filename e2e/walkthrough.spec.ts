@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page, type Route } from '@playwright/test';
 import { listen } from './listen';
 
 const verdict = (page: Page) => page.locator('.verdict');
@@ -46,6 +46,36 @@ test('a model that does not load gives no verdict, and Try again works', async (
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(verdict(page)).toHaveText('Hot dog.');
 });
+
+// The engine is a second file with a retry of its own to get wrong: once a
+// start has failed, TensorFlow.js refuses to be told again where its files are.
+for (const [how, fail] of [
+  ['an error answer', (r: Route) => r.fulfill({ status: 503 })],
+  ['a cut connection', (r: Route) => r.abort('connectionreset')],
+  [
+    'half a file',
+    async (r: Route) => {
+      const response = await r.fetch();
+      const body = await response.body();
+      await r.fulfill({ response, body: body.subarray(0, body.length / 2) });
+    },
+  ],
+] as const) {
+  test(`an engine that does not load gives no verdict, and Try again works: ${how}`, async ({ page }) => {
+    let failed = 0;
+    await page.route('**/*.wasm', (r) => (failed++, fail(r)));
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Or check our drawing' }).click();
+    await expect(page.getByRole('alert')).toContainText('there is no verdict');
+    expect(failed).toBeGreaterThan(0);
+    // Still down: trying again must not use up the chance to recover.
+    await page.getByRole('button', { name: 'Try again' }).click();
+    await expect(page.getByRole('alert')).toContainText('there is no verdict');
+    await page.unroute('**/*.wasm');
+    await page.getByRole('button', { name: 'Try again' }).click();
+    await expect(verdict(page)).toHaveText('Hot dog.');
+  });
+}
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`has no accessibility faults axe can find, ${colorScheme}`, async ({ browser }) => {

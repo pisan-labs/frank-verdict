@@ -7,3 +7,4 @@
 2026-12-27 [note] The owner made the repository public, linked the Netlify site, approved the domain and visit counter runs, and turned on Netlify web analytics.
 2026-12-27 [code] Netlify's first deploy failed on a package one day old; lockfile rebuilt with versions at least two weeks old (bowlby-one 5.3.1, jsdom 31.2.0). Same look, all checks pass.
 2026-12-27 [note] Live at https://frank-verdict.hintwise.org, checked in a cloud browser; listed in claude-built-apps (80 apps) and on hintwise.org at the owner's request. Not tried on a real phone.
+2026-12-29 [code] Two bugs an outside review found: Try again after the engine file fails to load works without a reload, and a camera that opens after the person has left the tab is switched off. A test for each.

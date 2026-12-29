@@ -190,6 +190,24 @@ describe('the camera', () => {
     expect(cam.stop).toHaveBeenCalledTimes(2);
   });
 
+  it('that opens after the person has left the tab is switched straight off', async () => {
+    let open = (_: unknown) => {};
+    parts.openCamera.mockImplementationOnce(() => new Promise((r) => (open = r)));
+    $('use-camera').click();
+    const tab = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+    document.dispatchEvent(new Event('visibilitychange'));
+    open(cam);
+    await settle();
+    expect(cam.stop).toHaveBeenCalledTimes(1);
+    expect($('tray').dataset.state).toBe('start');
+    expect(seen('problem')).toBe(false);
+    tab.mockReturnValue('visible');
+    $('use-camera').click();
+    await settle();
+    expect($('tray').dataset.state).toBe('camera');
+    expect(cam.stop).toHaveBeenCalledTimes(1);
+  });
+
   it('that opens after Cancel is switched straight off', async () => {
     let open = (_: unknown) => {};
     parts.openCamera.mockImplementation(() => new Promise((r) => (open = r)));
