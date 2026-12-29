@@ -96,6 +96,12 @@ export function mountApp(doc: Document, parts: Parts): void {
     try {
       const opened = await parts.openCamera(facing);
       if (mine !== turn) return opened.stop();
+      // The person may have changed tabs while it was opening. Asked now, not
+      // when the tab was left: a permission prompt can hide the page for a moment.
+      if (doc.visibilityState === 'hidden') {
+        opened.stop();
+        return show('start');
+      }
       camera = opened;
       video.srcObject = opened.stream;
       video.classList.toggle('mirrored', opened.facesUser);

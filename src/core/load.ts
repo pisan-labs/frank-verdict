@@ -10,13 +10,16 @@ import weightsUrl from '../model/frank.bin?url';
 import info from '../model/frank.json';
 import { buildClassifier, readAll, type Classifier, type ModelInfo } from './model';
 
+// Said once, before the first start: after a start that failed, TensorFlow.js
+// throws when it is told again, which would make every later try fail too.
+setWasmPaths({
+  'tfjs-backend-wasm.wasm': plainWasm,
+  'tfjs-backend-wasm-simd.wasm': simdWasm,
+  // Used only by pages with cross-origin isolation, which this one is not.
+  'tfjs-backend-wasm-threaded-simd.wasm': simdWasm,
+});
+
 export async function loadClassifier(onProgress: (share: number) => void): Promise<Classifier> {
-  setWasmPaths({
-    'tfjs-backend-wasm.wasm': plainWasm,
-    'tfjs-backend-wasm-simd.wasm': simdWasm,
-    // Used only by pages with cross-origin isolation, which this one is not.
-    'tfjs-backend-wasm-threaded-simd.wasm': simdWasm,
-  });
   const model = info as unknown as ModelInfo;
   const [bin, started] = await Promise.all([
     fetch(weightsUrl).then((res) => readAll(res, model.bytes, onProgress)),
